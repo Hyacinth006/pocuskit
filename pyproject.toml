@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pocuskit"
+version = "0.1.0"
+description = "117K-parameter U-Net task heads for point-of-care ultrasound (code MIT; weights CC BY 4.0 / CC BY-NC-SA)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT AND CC-BY-4.0 AND CC-BY-NC-SA-3.0"
+license-files = ["LICENSE", "DATA_LICENSE.md"]
+authors = [{ name = "Jiaxu He", email = "213438450+Hyacinth006@users.noreply.github.com" }]
+
+keywords = ["ultrasound", "segmentation", "u-net", "point-of-care", "fetal", "hip"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Image Segmentation",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "torch>=2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "ruff>=0.4"]
+measure = ["scipy>=1.10"]
+onnx = ["onnx>=1.16", "onnxruntime>=1.17"]
+# benchmarks / examples / train need OpenCV (the headless build has no GUI deps)
+cv = ["opencv-python-headless>=4.8"]
+train = ["opencv-python-headless>=4.8"]
+bench = ["opencv-python-headless>=4.8", "scipy>=1.10"]
+all = ["scipy>=1.10", "onnx>=1.16", "onnxruntime>=1.17", "opencv-python-headless>=4.8"]
+
+[project.scripts]
+pocuskit = "pocuskit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Hyacinth006/pocuskit"
+Issues = "https://github.com/Hyacinth006/pocuskit/issues"
+Changelog = "https://github.com/Hyacinth006/pocuskit/blob/main/CHANGELOG.md"
+"Weight licenses" = "https://github.com/Hyacinth006/pocuskit/blob/main/DATA_LICENSE.md"
+
+[tool.setuptools]
+packages = ["pocuskit", "pocuskit.weights"]
+
+[tool.setuptools.package-data]
+pocuskit = ["weights/*.pt", "weights/registry.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["examples/out", "dist", "build", "*.egg-info", ".git", ".venv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]

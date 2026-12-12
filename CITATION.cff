@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software or its weights, please cite it as below."
+title: "POCUSKit: 117K-parameter task heads for point-of-care ultrasound"
+abstract: >-
+  Five small U-Net heads (≈117K parameters, ≈0.5 MB each) for narrow
+  point-of-care ultrasound tasks: femoral-head segmentation and Graf
+  landmarks, fetal head ellipse, fetal thorax and four-chamber view.
+  Code is MIT-licensed; each weight inherits the licence of its training data.
+authors:
+  - family-names: "He"
+    given-names: "Jiaxu"
+    email: "213438450+Hyacinth006@users.noreply.github.com"
+version: 0.1.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/Hyacinth006/pocuskit"
+keywords:
+  - ultrasound
+  - segmentation
+  - u-net
+  - point-of-care
+  - fetal
+  - developmental dysplasia of the hip

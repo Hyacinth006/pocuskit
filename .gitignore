@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_cache/
+pytest-cache-files-*/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+examples/out/
+_out_*.png
+# local leftovers from sandboxed pip builds
+pip-*/
+tmp*/
+.tmp/
+_exp_runs/

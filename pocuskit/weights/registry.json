@@ -1,0 +1,67 @@
+{
+  "hip_box": {
+    "task": "hip_joint_femoral_head_bbox",
+    "input": "single-channel ultrasound frame (256x256)",
+    "output": "1-channel probability map of the femoral head",
+    "base": 16,
+    "out": 1,
+    "size": 256,
+    "training_data": "Open Hip Dysplasia Dataset (radoss-org/open-hip-dysplasia), Radiopaedia subset, 157 frames / 14 patients; Zenodo 10.5281/zenodo.16785185",
+    "data_license": "CC BY-NC-SA 3.0 (Radiopaedia subset of Open Hip Dysplasia)",
+    "reported_metrics": "framewise Dice 0.9742 mean / 0.9895 median on 157 frames; 0.9437 / 0.9596 on the 55-frame held-out split; reproduces with benchmarks/benchmark_hip.py",
+    "runtime": "~21 ms/frame on CPU (median, 157 frames)",
+    "sha256": "305ce5e6977b9642de11c26c28ff48846e9289fe78f88a5a16baef6dcbd80c5e"
+  },
+  "hip_kp": {
+    "task": "hip_landmarks_3ch",
+    "input": "single-channel ultrasound frame (256x256)",
+    "output": "3 heatmaps (alpha-angle landmarks for the Graf measurement)",
+    "base": 16,
+    "out": 3,
+    "size": 256,
+    "training_data": "Open Hip Dysplasia Dataset (radoss-org/open-hip-dysplasia), Radiopaedia subset",
+    "data_license": "CC BY-NC-SA 3.0 (Radiopaedia subset of Open Hip Dysplasia)",
+    "reported_metrics": "3-channel Graf landmark heatmaps; with the project's decoding (multi-scale plus a geometric constraint, not shipped) alpha MAE 5.86 deg / median 3.30 deg / p90 13.48 deg on a 49-frame holdout from four unseen patients; four-fold patient-grouped LOPO gives 24.4 deg mean / 6.69 deg median / 88.5 deg p90 over 139 frames. Alpha computation is not part of this package",
+    "runtime": "~30 ms/frame on CPU; alpha-angle computation is not included",
+    "sha256": "8795d0c26d63f518fb99347e6387e431f90e9a874ec7b5e5d281aa6ec6d31f57"
+  },
+  "head_ellipse": {
+    "task": "fetal_head_ellipse",
+    "input": "single-channel ultrasound frame (256x256)",
+    "output": "1-channel probability map of the fetal skull",
+    "base": 16,
+    "out": 1,
+    "size": 256,
+    "training_data": "HC18 training set, 999 images (Zenodo 10.5281/zenodo.1322001)",
+    "data_license": "CC BY 4.0 (HC18, Zenodo 10.5281/zenodo.1322001)",
+    "reported_metrics": "HC MAE 10.45 mm / median 4.80 / p90 25.48, within 5% 66.9% on 999 HC18 frames (Dice 0.930 vs GT ellipse fitted to the annotation); reproduces with benchmarks/benchmark_head.py",
+    "runtime": "~22 ms/frame on CPU (median, 999 frames)",
+    "sha256": "9d7b4a6ce2a82d77742c449bcc6fcffba13eac3a2ff5f72504a778f9abc60557"
+  },
+  "fetal_thorax_box": {
+    "task": "fetal_thorax_bbox",
+    "input": "single-channel ultrasound frame (256x256)",
+    "output": "2-channel probability map (thorax box / heart box)",
+    "base": 16,
+    "out": 2,
+    "size": 256,
+    "training_data": "FOCUS dataset, 200 training frames (Zenodo 14597550)",
+    "data_license": "CC BY 4.0 (FOCUS, Zenodo 14597550)",
+    "reported_metrics": "thorax Dice 0.682 on the original validation split (checkpoint val_mean_dice); not reproduced by a script in this repo (benchmarks cover hip and head only)",
+    "runtime": "~40 ms/frame",
+    "sha256": "dba49ac7e04d5802a6f668da0176cd53379a66585756cc5de7ecf616787db40c"
+  },
+  "fetal_cardiac": {
+    "task": "fetal_cardiac_segment",
+    "input": "single-channel ultrasound frame (256x256)",
+    "output": "2-channel probability map (thorax / heart)",
+    "base": 16,
+    "out": 2,
+    "size": 256,
+    "training_data": "FOCUS dataset, 200 training frames (Zenodo 14597550)",
+    "data_license": "CC BY 4.0 (FOCUS, Zenodo 14597550)",
+    "reported_metrics": "this two-channel head: thorax 0.664 / heart 0.580 mean Dice on 50 testing frames; the original two-stage pipeline (box UNet + UltraSam + Otsu) reports 0.768 / 0.532 on the same frames; not reproduced by a script in this repo",
+    "runtime": "~40 ms/frame",
+    "sha256": "65d50fefc248acf3cf35bffcf57aa31952ddb1994f808370100641cb68d7f898"
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "benchmark": "benchmark_head",
+ "date": "2026-12-12",
+ "weights": "pocuskit/weights (from the installed package)",
+ "data": "hc18",
+ "task": "head",
+ "frames_failed": 0,
+ "hc_error_mm": {
+  "n": 999,
+  "mae": 10.453,
+  "median": 4.8,
+  "p90": 25.482,
+  "max": 108.9,
+  "within_5pct": 0.6687,
+  "bias_pct": 5.9
+ },
+ "dice_vs_gt_ellipse": {
+  "n": 999,
+  "mean": 0.8914,
+  "median": 0.9304
+ },
+ "gt_ellipse_over_csv": {
+  "n": 999,
+  "median": 1.0039
+ },
+ "runtime_ms": {
+  "median": 22.1,
+  "mean": 22.2
+ }
+}

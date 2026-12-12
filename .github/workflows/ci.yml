@@ -1,0 +1,63 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Environment
+        run: |
+          python -V
+          pip -V
+
+      - name: Install CPU torch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install package
+        run: pip install -e ".[test]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Repo hygiene
+        run: python scripts/check_repo.py
+
+      - name: Tests
+        run: pytest -q
+
+      - name: CLI smoke test
+        run: |
+          pocuskit info
+          pocuskit tasks
+          python -c "import numpy as np; from PIL import Image; img=(np.random.default_rng(0).random((300,400))*255).astype(np.uint8); Image.fromarray(img).save('/tmp/synthetic.png')"
+          pocuskit run --task hip --image /tmp/synthetic.png --mask /tmp/mask.png --json /tmp/result.json
+          python -c "import json; d=json.load(open('/tmp/result.json')); assert d['status'] in ('ok','empty_mask','unmeasurable'), d"
+
+      - name: Build wheel
+        run: pip wheel . --no-deps -w dist
+
+      - name: Check wheel contains weights
+        run: python -c "import zipfile,glob; w=glob.glob('dist/*.whl')[0]; names=zipfile.ZipFile(w).namelist(); assert sum(n.endswith('.pt') for n in names)==5, names"
+
+      - name: Upload wheel
+        uses: actions/upload-artifact@v7
+        with:
+          name: pocuskit-wheel-py${{ matrix.python-version }}
+          path: dist/*.whl
+          if-no-files-found: error
