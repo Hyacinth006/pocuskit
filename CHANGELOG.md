@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [PEP 440](https://peps.python.org/pep-0440/).
 
+## [0.1.1] — 2026-12-31
+
+- Correct the channel-selection error hint and document runtime connectivity.
+- Include test fixtures and helper modules in the source distribution.
+
+- Correct the heart channel in the task dispatcher, checkpoint registry and example overlay.
+- Record the selected channel in task results (null for multi-landmark heatmaps).
+- Add a paired FOCUS channel audit and a synthetic regression test.
+- Recompute previous `heart` task outputs. Explicit low-level channel selection
+  and the separate thorax checkpoint are unchanged.
+
 ## [0.1.0] — 2026-12-12
 
 First public release (a research prototype, not a clinical product).

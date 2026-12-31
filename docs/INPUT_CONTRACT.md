@@ -84,7 +84,7 @@ fi
 
 ```bash
 python -m pytest tests/test_robustness.py -q     # edge cases
-python -m pytest -q                              # the full 64
+python -m pytest -q                              # full test suite
 ```
 
 To add a new input format, add a row to this contract and a test — in that

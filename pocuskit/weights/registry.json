@@ -54,7 +54,7 @@
   "fetal_cardiac": {
     "task": "fetal_cardiac_segment",
     "input": "single-channel ultrasound frame (256x256)",
-    "output": "2-channel probability map (thorax / heart)",
+    "output": "2-channel probability map (heart / thorax)",
     "base": 16,
     "out": 2,
     "size": 256,

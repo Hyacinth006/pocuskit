@@ -68,7 +68,7 @@ def restore(prob: np.ndarray, shape, thr: float = 0.5) -> np.ndarray:
     if prob.ndim != 2:
         raise ValueError(
             f"restore accepts a 2-D probability map, got shape {prob.shape}; "
-            "for multi-channel checkpoints (out>1) select a channel first, e.g. prob[1] (heart)"
+            "for multi-channel checkpoints (out>1) select a channel first, e.g. prob[0] (heart in fetal_cardiac.pt)"
         )
     if prob.size == 0:
         raise ValueError("restore received an empty probability map; check that the network actually ran upstream")
@@ -84,7 +84,7 @@ def restore(prob: np.ndarray, shape, thr: float = 0.5) -> np.ndarray:
 
 
 def largest_component(mask: np.ndarray) -> np.ndarray:
-    """Keep only the largest 8-connected region (useful for hip/heart heads)."""
+    """Keep only the largest 4-connected region (useful for hip/heart heads)."""
     m = mask > 0
     if not m.any():
         return mask

@@ -5,6 +5,10 @@
 [![weights: per-dataset](https://img.shields.io/badge/weights-CC%20BY%204.0%20%2F%20CC%20BY--NC--SA-orange.svg)](DATA_LICENSE.md)
 [![python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
 
+> **Heart mask correction in 0.1.1.** The 0.1.0 `heart` task and example overlay selected
+> the thorax. Rerun affected masks and downstream measurements. The weights are unchanged.
+> [Channel audit and reproduction steps](MODEL_CARD.md#cardiac-channel-check)
+
 Five compact U-Net heads (117,393–117,427 parameters, ~0.49 MB each, 2.5 MB total) for narrow point-of-care ultrasound tasks: pediatric hip femoral head segmentation, Graf alpha-angle landmarks, fetal head circumference, fetal thorax localization, and four-chamber cardiac segmentation. Weights ship inside the package, inference runs on CPU at ~20–45 ms per frame, and the head model exports to a 461 KB ONNX graph.
 
 > **Research prototype, not a medical device.** Outputs are geometric masks, landmarks, and pixel/mm measurements, never clinical diagnoses.
@@ -100,5 +104,5 @@ Bug reports, reproducibility failures and questions are welcome via [Issues](htt
 
 - **Code**: MIT ([LICENSE](LICENSE)).
 - **Weights** inherit their training-data licenses: hip CC BY-NC-SA 3.0 (non-commercial); fetal head, thorax, and cardiac CC BY 4.0 ([DATA_LICENSE.md](DATA_LICENSE.md)).
-- **Citation**: see [CITATION.cff](CITATION.cff); cite the exact checkpoint filename and version `0.1.0`.
+- **Citation**: see [CITATION.cff](CITATION.cff); cite the exact checkpoint filename and version `0.1.1`.
 - **Not for clinical use.** No regulatory clearance, no view gate, single-center weights.

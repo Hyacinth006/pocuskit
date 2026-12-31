@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "frames": 50,
+    "dice_by_channel_vs_heart_thorax": [
+      [
+        0.660251940416721,
+        0.25531137999321213
+      ],
+      [
+        0.45757001973752714,
+        0.6620635014284677
+      ]
+    ],
+    "mapping_matches": true
+  },
+  "testing": {
+    "frames": 50,
+    "dice_by_channel_vs_heart_thorax": [
+      [
+        0.5647076548388377,
+        0.20275430502917707
+      ],
+      [
+        0.4011337629268351,
+        0.6335607809153033
+      ]
+    ],
+    "mapping_matches": true
+  }
+}

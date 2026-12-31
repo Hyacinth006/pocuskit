@@ -10,13 +10,13 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from pocuskit import WEIGHTS_DIR, load_checkpoint, predict_probs  # noqa: E402
+from pocuskit import TASKS, WEIGHTS_DIR, load_checkpoint, predict_probs  # noqa: E402
 from pocuskit.infer import largest_component, restore  # noqa: E402
 from pocuskit.preprocess import load_gray  # noqa: E402
 
 WINDOWS = {
     "hip_box": (0, 1),        # channel 0 = femoral head
-    "fetal_cardiac": (1, 2),    # channel 1 = heart
+    "fetal_cardiac": (TASKS["heart"][1], 2),  # share the task mapping
     "fetal_thorax_box": (0, 1),        # channel 0 = thorax
     "head_ellipse": (0, 1),
     "hip_kp": None,           # heatmaps, not a mask

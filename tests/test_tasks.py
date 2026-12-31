@@ -48,6 +48,7 @@ def test_circumference_matches_synthetic_ellipse():
 
 def test_landmark_task_returns_one_peak_per_channel():
     r = run_task(IMG, task="hip_landmarks")
+    assert r["channel"] is None
     assert len(r["landmarks"]) == 3
     for peak in r["landmarks"]:
         assert 0 <= peak["x"] <= 400 and 0 <= peak["y"] <= 300

@@ -13,7 +13,7 @@ from .infer import (
 from .model import POCUSKit, load_checkpoint, num_params, remap_state_dict
 from .tasks import TASKS, StrictCheckError, list_tasks, run_task
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "POCUSKit",
     "load_checkpoint",

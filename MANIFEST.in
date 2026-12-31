@@ -1,0 +1,6 @@
+include CITATION.cff CHANGELOG.md MODEL_CARD.md
+include scripts/audit_cardiac.py benchmarks/results/cardiac_channels.json
+include examples/run_all.py
+include examples/sample_head.png tests/conftest.py benchmarks/_common.py
+recursive-include train *.py
+include docs/INPUT_CONTRACT.md

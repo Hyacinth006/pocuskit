@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pocuskit"
-version = "0.1.0"
+version = "0.1.1"
 description = "117K-parameter U-Net task heads for point-of-care ultrasound (code MIT; weights CC BY 4.0 / CC BY-NC-SA)"
 readme = "README.md"
 requires-python = ">=3.9"

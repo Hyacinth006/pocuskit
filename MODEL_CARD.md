@@ -101,3 +101,36 @@ or any clinical decision.
 
 See `CITATION.cff`. If you use a single head, name the checkpoint and its version in
 your methods, and cite the metric conventions in `pocuskit/weights/registry.json`.
+
+### Cardiac channel check
+
+For the shipped `fetal_cardiac.pt`, channel 0 predicts the heart and channel 1
+predicts the thorax. Earlier `heart` task mappings selected channel 1. Recompute
+affected outputs before reusing them. The separate thorax box checkpoint is unchanged.
+
+Run the following from the repository root with the measurement extra installed.
+Supply the FOCUS root containing validation and testing splits, each with
+`images` and `annfiles_mask` directories.
+
+```sh
+python -m scripts.audit_cardiac /path/to/FOCUS
+```
+
+The audit uses the largest 8-connected component above 0.5 on the native
+256 × 256 grid and nearest-neighbor resized reference masks. It compares
+both channels on the same frames, with no threshold tuning.
+
+| Split | Frames | Ch 0 vs heart | Ch 1 vs heart | Ch 0 vs thorax | Ch 1 vs thorax |
+|---|---:|---:|---:|---:|---:|
+| Validation | 50 | 0.6603 | 0.4576 | 0.2553 | 0.6621 |
+| Testing | 50 | 0.5647 | 0.4011 | 0.2028 | 0.6336 |
+
+These [mean Dice values](benchmarks/results/cardiac_channels.json) check channel
+identity. The earlier benchmark above used a different evaluation protocol.
+This audit does not establish measurement accuracy.
+
+The channel audit keeps its fixed native-grid protocol to isolate channel
+identity. Runtime `restore` first quantizes probabilities to uint8 and
+resizes them before thresholding. Runtime largest-component filtering uses
+4-connectivity when SciPy is available. The audit uses floating-point
+thresholds and 8-connectivity, so the masks can differ at edges and corners.

@@ -35,7 +35,7 @@ TASKS = {
     "hip_landmarks": ("hip_kp.pt", None, None),
     "head": ("head_ellipse.pt", 0, "largest"),
     "thorax": ("fetal_thorax_box.pt", 0, "largest"),
-    "heart": ("fetal_cardiac.pt", 1, "largest"),
+    "heart": ("fetal_cardiac.pt", 0, "largest"),
 }
 
 _MODEL_CACHE: dict = {}
@@ -132,6 +132,7 @@ def run_task(
         "status": "ok",
         "task": task,
         "checkpoint": ckpt_name,
+        "channel": channel,
         "input": {
             # str() is required: Path is not a JSON type, and passing one through
             # makes json.dumps fail in the caller
